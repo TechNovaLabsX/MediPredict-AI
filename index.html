@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediPredict AI · Model Literacy Lab</title>
+<style>
+:root{font:16px system-ui;background:#eff8f7;color:#15343a}*{box-sizing:border-box}body{margin:0}main{max-width:62rem;margin:auto;padding:2rem 1rem}h1{font-size:clamp(2rem,6vw,3rem);margin:.2rem 0}p,li{line-height:1.5}.eyebrow{color:#04665d;font-weight:800;letter-spacing:.12em;font-size:.75rem}section{background:#fff;border:1px solid #c8e0dc;border-radius:1rem;padding:1.1rem;margin:1rem 0}.notice{border-left:4px solid #0b655e;padding:.6rem 1rem;background:#dff2ec}.grid{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}label{display:grid;gap:.4rem;font-weight:700}select{font:inherit;padding:.55rem;border-radius:.5rem;border:1px solid #577579;background:white;color:inherit;width:100%}select:focus-visible{outline:3px solid #ae5600;outline-offset:2px}output{display:block;font-weight:750}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}.tiles div{background:#edf7f5;border-radius:.6rem;padding:.75rem}.tiles b{display:block;font-size:1.25rem}progress{width:100%;accent-color:#14695f}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #d6e7e4;padding:.4rem}
+</style><main>
+<header><span class="eyebrow">MODEL LITERACY LAB</span><h1>MediPredict AI</h1><p>Explore how thresholds change the results of a simulated classifier using fixed, fictional research records.</p><p class="notice"><strong>Educational demo only.</strong> No real patient data, diagnosis, or personal risk estimates. Scores and labels are invented to teach model evaluation.</p></header>
+<section><h2>Explore fictional records</h2><div class="grid"><label>Sample record<select id="sample"></select></label><label>Flagging threshold<select id="threshold"><option value="40">40 points</option><option value="60" selected>60 points</option><option value="80">80 points</option></select></label></div><p id="sampleDescription"></p><output id="sampleResult" aria-live="polite"></output><progress id="score" max="100" aria-label="Fictional model score"></progress></section>
+<section><h2>Model results across 8 records</h2><div class="tiles" id="counts"></div><p>Lowering the threshold can catch more positive examples, but it can also create more false alerts. The dataset is too small and artificial to establish real performance.</p><details><summary>See all fictional records</summary><table><thead><tr><th scope="col">Record</th><th scope="col">Score</th><th scope="col">Simulated reference</th><th scope="col">Flagged?</th></tr></thead><tbody id="records"></tbody></table></details></section></main>
+<script>
+'use strict';
+const data=[
+{id:'A-01',score:91,actual:true,note:'Fictional training example with strong input signal.'},
+{id:'A-02',score:83,actual:false,note:'Strong simulated signal, but the reference label is negative.'},
+{id:'A-03',score:76,actual:true,note:'Positive reference example that a high threshold can miss.'},
+{id:'A-04',score:62,actual:true,note:'Positive reference example close to the standard threshold.'},
+{id:'A-05',score:58,actual:false,note:'Negative reference example just below the standard threshold.'},
+{id:'A-06',score:47,actual:true,note:'Weak simulated signal despite a positive reference label.'},
+{id:'A-07',score:32,actual:false,note:'Negative reference example with a weak input signal.'},
+{id:'A-08',score:18,actual:false,note:'Negative reference example with very low simulated signal.'}];
+function evaluate(records,threshold){const counts={tp:0,fp:0,tn:0,fn:0};for(const x of records){const predicted=x.score>=threshold;counts[predicted?(x.actual?'tp':'fp'):(x.actual?'fn':'tn')]++}return counts}
+const by=id=>document.getElementById(id);
+for(const x of data)by('sample').add(new Option(x.id,x.id));
+function draw(){
+const threshold=Number(by('threshold').value),sample=data.find(x=>x.id===by('sample').value);
+by('sampleDescription').textContent=sample.note;by('score').value=sample.score;
+by('sampleResult').textContent='Score '+sample.score+'/100 · '+(sample.score>=threshold?'Flagged':'Not flagged')+' · Simulated reference: '+(sample.actual?'positive':'negative');
+const stats=evaluate(data,threshold),tiles=by('counts'),records=by('records');tiles.replaceChildren();records.replaceChildren();
+for(const [key,label] of [['tp','True positives'],['fp','False positives'],['tn','True negatives'],['fn','False negatives']]){const tile=document.createElement('div'),value=document.createElement('b');value.textContent=stats[key];tile.append(value,label);tiles.append(tile)}
+for(const x of data){const tr=document.createElement('tr');for(const t of [x.id,x.score,x.actual?'Positive':'Negative',x.score>=threshold?'Yes':'No']){const td=document.createElement('td');td.textContent=t;tr.append(td)}records.append(tr)}
+}
+by('threshold').onchange=by('sample').onchange=draw;draw();
+</script></html>
