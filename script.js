@@ -21,6 +21,15 @@ for(const [key,label] of [['tp','True positives'],['fp','False positives'],['tn'
 for(const x of data){const tr=document.createElement('tr');for(const t of [x.id,x.score,x.actual?'Positive':'Negative',x.score>=threshold?'Yes':'No']){const td=document.createElement('td');td.textContent=t;tr.append(td)}records.append(tr)}
 }
 by('threshold').onchange=by('sample').onchange=draw;draw();
+by('experiment').onclick=()=>{
+  by('sample').value='A-02';
+  by('threshold').value='60';
+  by('second').value='80';
+  by('scenario').value='all';
+  by('filter').value='different';
+  draw();
+  compareLab();
+};
 
 function scores(counts){const {tp,fp,tn,fn}=counts;return {precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null,accuracy:tp+fp+tn+fn?(tp+tn)/(tp+fp+tn+fn):null}}
 function filteredComparison(records,t1,t2,filter){return records.map(r=>({...r,left:r.score>=t1,right:r.score>=t2})).filter(r=>filter==='different'?r.left!==r.right:filter==='errors'?r.left!==r.actual||r.right!==r.actual:true)}

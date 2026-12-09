@@ -77,3 +77,11 @@ For the Python command, open `http://localhost:8000`. Python serves the files on
 ## Scope and data notes
 
 Educational only. No personal symptom input, medical advice, diagnosis, trained clinical prediction, or real patient data.
+
+## Example experiment
+
+Select **Load a fictional threshold example**. With thresholds **60** and **80** and the disagreement filter, two invented records appear: A-03 (76) and A-04 (62). Both are flagged at 60 but not at 80. Across all eight records the threshold-60 precision/recall/accuracy are 75%/75%/75%; threshold-80 values are 50%/25%/50%. The CSV contains the two displayed fictional rows. These outputs describe a fixed classroom example, not medical performance.
+
+Run the offline synthetic checks with `node --test tests/fixtures.test.cjs`.
+
+Developed by Mr E HEMANATHAN
