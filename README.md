@@ -1,5 +1,10 @@
 # MediPredict AI
 
+## Live site and project report
+
+- [Open the live Vercel website](https://medipredict-ai-tau.vercel.app/)
+- [Download the Word project report](./docs/Project-Documentation.docx?raw=true)
+
 Educational model-literacy lab using fictional records to compare thresholds, false alerts, missed cases, and classifier metrics.
 
 [Open the GitHub Pages preview](https://technovalabsx.github.io/MediPredict-AI/)
