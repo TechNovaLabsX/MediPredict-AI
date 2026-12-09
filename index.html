@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediPredict AI · Model Literacy Lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EJN13OhElavrTvyy0NJCLHzxu21cbpWf3MKg0qI2AXw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MediPredict AI · Model Literacy Lab</title>
 <style>
 :root{font:16px system-ui;background:#eff8f7;color:#15343a}*{box-sizing:border-box}body{margin:0}main{max-width:62rem;margin:auto;padding:2rem 1rem}h1{font-size:clamp(2rem,6vw,3rem);margin:.2rem 0}p,li{line-height:1.5}.eyebrow{color:#04665d;font-weight:800;letter-spacing:.12em;font-size:.75rem}section{background:#fff;border:1px solid #c8e0dc;border-radius:1rem;padding:1.1rem;margin:1rem 0}.notice{border-left:4px solid #0b655e;padding:.6rem 1rem;background:#dff2ec}.grid{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}label{display:grid;gap:.4rem;font-weight:700}select{font:inherit;padding:.55rem;border-radius:.5rem;border:1px solid #577579;background:white;color:inherit;width:100%}select:focus-visible{outline:3px solid #ae5600;outline-offset:2px}output{display:block;font-weight:750}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}.tiles div{background:#edf7f5;border-radius:.6rem;padding:.75rem}.tiles b{display:block;font-size:1.25rem}progress{width:100%;accent-color:#14695f}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #d6e7e4;padding:.4rem}
 #labPlus select,#labPlus button{font:inherit;color:inherit}#labPlus button{padding:.55rem .9rem;border:1px solid #1a665a;border-radius:.5rem;background:#e2f4ee;cursor:pointer}.modelcard{background:#edf7f5;border-radius:.65rem;padding:.7rem;flex:1 1 13rem;margin-top:1rem;animation:pop .25s ease-out}.modelcard b{display:block}.modelcard progress{margin-top:.25rem}@keyframes pop{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.modelcard{animation:none}}</style><main>
@@ -29,7 +32,7 @@ for(const x of data){const tr=document.createElement('tr');for(const t of [x.id,
 }
 by('threshold').onchange=by('sample').onchange=draw;draw();
 
-function scores(counts){const {tp,fp,tn,fn}=counts;return {precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null,accuracy:(tp+tn)/(tp+fp+tn+fn)}}
+function scores(counts){const {tp,fp,tn,fn}=counts;return {precision:tp+fp?tp/(tp+fp):null,recall:tp+fn?tp/(tp+fn):null,accuracy:tp+fp+tn+fn?(tp+tn)/(tp+fp+tn+fn):null}}
 function filteredComparison(records,t1,t2,filter){return records.map(r=>({...r,left:r.score>=t1,right:r.score>=t2})).filter(r=>filter==='different'?r.left!==r.right:filter==='errors'?r.left!==r.actual||r.right!==r.actual:true)}
 function currentScenario(){const mode=by('scenario').value;return mode==='edge'?data.filter(x=>x.score>=40&&x.score<=80):mode==='negative'?data.filter(x=>!x.actual||x.id==='A-01'):data}
 function labelPct(value){return value===null?'N/A':Math.round(value*100)+'%'}
